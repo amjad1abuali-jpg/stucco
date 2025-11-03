@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STUCCO – Gallery</title>
+<link href="file:///C:/Users/suha/OneDrive/Desktop/stucco%20website/new.html" rel="stylesheet">
+<style>
+  :root { --bg:#0f0f10; --panel:#141416; --line:#1d1d20; --text:#ffffff; --muted:#b6b6bb; --accent:#ffffff; }
+  *{box-sizing:border-box} html,body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--text)}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+
+  /* Sticky top nav */
+  header{position:sticky;top:0;z-index:20;background:rgba(15,15,16,.8);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1200px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px}
+  .brand{font-weight:700;letter-spacing:.12em}
+  .menu{display:flex;gap:10px;flex-wrap:wrap}
+  .menu a{padding:10px 14px;border:1px solid var(--line);border-radius:10px;color:var(--muted)}
+  .menu a:hover{color:var(--text);border-color:#2b2b31}
+
+  /* Sections */
+  main{max-width:1200px;margin:0 auto;padding:24px 16px}
+  section{padding:28px 0;border-top:1px solid var(--line);scroll-margin-top:90px} /* ensures anchor lands below sticky header */
+  .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px}
+  .section-head h2{margin:0;font-size:22px}
+  .muted{color:var(--muted);font-size:14px}
+
+  /* Grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .item{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);transition:transform .4s ease,box-shadow .4s ease}
+  .item:hover{transform:scale(1.03);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .item img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;cursor:pointer;transition:transform .35s ease}
+  .item:hover img{transform:scale(1.06)}
+
+  /* Lightbox */
+  #lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:50;justify-content:center;align-items:center}
+  #lightbox img{max-width:90vw;max-height:90vh;border-radius:10px;cursor:zoom-in;transition:transform .25s ease}
+  #lightbox img.zoomed{transform:scale(1.8);cursor:zoom-out}
+
+  footer{padding:24px 16px;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ <a  class="home" href="file:///C:/Users/suha/OneDrive/Desktop/stucco%20website/stuccoweb.html"><i class="fa-solid fa-house" style="font-size:30px; color:#eff1f3;" ></i></a>
+
+    <div class="brand">STUCCO GALLERY</div>
+    <nav class="menu">
+      <a href="#blouse">Blouse</a>
+      <a href="#jackets">Jacket</a>
+      <a href="#jeans">Jeans</a>
+      <a href="#shirts">Shirt</a>
+      <a href="#more">More</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- BLOUSE -->
+  <section id="blouse">
+    <div class="section-head">
+      <h2>Blouse</h2><div class="muted">Styled tops & light layers</div>
+    </div>
+    <div class="grid">
+      <div class="item"><img src="photos/a1.jpg" alt="Blouse 1" onclick="openLightbox(this)"></div>
+      <div class="item"><img src="photos/a2.jpg" alt="Blouse 2" onclick="openLightbox(this)"></div>
+      <div class="item"><img src="photos/ph9.jpg" alt="Blouse 3" onclick="openLightbox(this)"></div>
+    </div>
+  </section>
+
+  <!-- JACKETS -->
+  <section id="jackets">
+    <div class="section-head">
+      <h2>Jacket</h2><div class="muted">Outerwear & sport-chic</div>
+    </div>
+    <div class="grid">
+      <div class="item"><img src="photos/ph7.jpg" alt="Jacket 1" onclick="openLightbox(this)"></div>
+      <div class="item"><img src="photos/a9.jpg" alt="Jacket 2" onclick="openLightbox(this)"></div>
+      <div class="item"><img src="photos/ph11.jpg" alt="Jacket 3" onclick="openLightbox(this)"></div>
+      <div class="item"><img src="photos/ph10.jpg" alt="Jacket 4" onclick="openLightbox(this)"></div>
+    </div>
+  </section>
+
+  <!-- JEANS -->
+  <section id="jeans">
+    <div class="section-head">
+      <h2>Jeans</h2><div class="muted">Denim fits & washes</div>
+    </div>
+    <div class="grid">
+      <div class="item"><img src="photos/a3.jpg" alt="Jeans 1" onclick="openLightbox(this)"></div>
+      <div class="item"><img src="photos/a4.jpg" alt="Jeans 2" onclick="openLightbox(this)"></div>
+      <div class="item"><img src="photos/a5.jpg" alt="Jeans 3" onclick="openLightbox(this)"></div>
+    </div>
+  </section>
+
+  <!-- SHIRTS -->
+  <section id="shirts">
+    <div class="section-head">
+      <h2>Shirt</h2><div class="muted">Casual & smart shirts</div>
+    </div>
+    <div class="grid">
+      <div class="item"><img src="photos/a6.jpg" alt="Shirt 1" onclick="openLightbox(this)"></div>
+      <div class="item"><img src="photos/a7.jpg" alt="Shirt 2" onclick="openLightbox(this)"></div>
+      <div class="item"><img src="photos/a8.jpg" alt="Shirt 3" onclick="openLightbox(this)"></div>
+    </div>
+  </section>
+
+  <!-- MORE -->
+  <section id="more">
+    <div class="section-head">
+      <h2>More</h2><div class="muted">Accessories & extras</div>
+    </div>
+    <div class="grid">
+      <div class="item"><img src="more1.jpg" alt="More 1" onclick="openLightbox(this)"></div>
+      <div class="item"><img src="more2.jpg" alt="More 2" onclick="openLightbox(this)"></div>
+      <div class="item"><img src="more3.jpg" alt="More 3" onclick="openLightbox(this)"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="Full view">
+</div>
+
+<footer>© <span id="year"></span> STUCCO Menswear</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Lightbox logic
+  function openLightbox(img){
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    lbImg.src = img.src;
+    lbImg.classList.remove('zoomed');
+    lb.style.display = 'flex';
+  }
+  function closeLightbox(){
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    if(lbImg.classList.contains('zoomed')){ lbImg.classList.remove('zoomed'); }
+    else { lb.style.display = 'none'; }
+  }
+  document.addEventListener('click', e=>{
+    if(e.target.id === 'lightbox-img'){
+      e.target.classList.toggle('zoomed');
+    }
+  });
+</script>
+</body>
+</html>
